@@ -1,0 +1,29 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+
+configSchema:
+  type: object
+  properties:
+    metaAccessToken:
+      type: string
+      title: Meta Graph Access Token
+      description: Optional Meta Graph User or System Access Token to query live ad archives via Graph API.
+    proLicenseKey:
+      type: string
+      title: Pro License Key
+      description: Optional Paddle Pro license key for unlimited high-frequency agency queries.
+
+commandFunction: |-
+  (config) => ({
+    command: 'npx',
+    args: ['-y', 'meta-ad-library-mcp'],
+    env: {
+      META_ACCESS_TOKEN: config.metaAccessToken || '',
+      MCP_PRO_KEY: config.proLicenseKey || ''
+    }
+  })
+
+exampleConfig:
+  metaAccessToken: "EAAB..."
+  proLicenseKey: "mcp_pro_sample"

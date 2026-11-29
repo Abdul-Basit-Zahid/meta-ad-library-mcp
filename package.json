@@ -1,0 +1,38 @@
+{
+  "name": "meta-ad-library-mcp",
+  "version": "1.0.0",
+  "description": "Model Context Protocol (MCP) server to search live Meta Ad Library ads, spy on competitor ad creatives, extract hooks, and identify winning ads for Claude and Cursor.",
+  "type": "module",
+  "bin": {
+    "meta-ad-library-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "cursor",
+    "meta-ads",
+    "facebook-ad-library",
+    "ad-spy",
+    "competitor-intelligence",
+    "ecommerce"
+  ],
+  "author": "Abdul-Basit-Zahid",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.7.3"
+  }
+}
