@@ -127,6 +127,29 @@ Explore the full suite of high-performance Model Context Protocol (MCP) servers 
 
 ---
 
+
+## 💎 Pro License & High-Frequency Agency Usage
+
+Need unlimited queries, priority concurrency, and dedicated agency throughput?
+- **Price:** $19.00 / month
+- **Get Instant License Key:** [**Subscribe via Paddle Secure Checkout**](https://abzmnabi.com/checkout?price=pri_01m8n28whmppdsdy0j19gpcqqt)
+
+To activate your Pro key in **Claude Desktop**, add `MCP_PRO_KEY` to your environment:
+
+```json
+{
+  "mcpServers": {
+    "meta-ad-library-mcp": {
+      "command": "npx",
+      "args": ["-y", "meta-ad-library-mcp"],
+      "env": {
+        "MCP_PRO_KEY": "your_paddle_license_key_here"
+      }
+    }
+  }
+}
+```
+
 ## 📄 License
 
 MIT © [Abdul-Basit-Zahid](https://github.com/Abdul-Basit-Zahid)

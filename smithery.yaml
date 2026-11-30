@@ -12,7 +12,7 @@ configSchema:
     proLicenseKey:
       type: string
       title: Pro License Key
-      description: Optional Paddle Pro license key for unlimited high-frequency agency queries.
+      description: "Optional Paddle Pro license key for unlimited queries. Upgrade at: https://abzmnabi.com/checkout?price=pri_01m8n28whmppdsdy0j19gpcqqt"
 
 commandFunction: |-
   (config) => ({
