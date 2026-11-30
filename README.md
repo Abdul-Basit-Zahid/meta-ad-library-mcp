@@ -1,5 +1,6 @@
 # Meta Ad Library Intelligence MCP Server 🕵️‍♂️📈
 
+[![Live Visitors](https://komarev.com/ghpvc/?username=Abdul-Basit-Zahid-meta-ad-library-mcp&label=Live+Visitors&color=0e75b6&style=flat)](https://github.com/Abdul-Basit-Zahid/meta-ad-library-mcp)
 [![Smithery Badge](https://smithery.ai/badge/meta-ad-library-mcp)](https://smithery.ai/server/meta-ad-library-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Node: >=18](https://img.shields.io/badge/Node->=18-green.svg)](https://nodejs.org/)
