@@ -12,7 +12,7 @@ export interface MetaAdRecord {
     headline: string;
     bodyText: string;
     ctaText: string;
-    mediaType: 'IMAGE' | 'VIDEO' | 'CAROUSEL';
+    mediaType: 'IMAGE' | 'VIDEO' | 'CAROUSEL' | null;
     mediaUrls: string[];
     platforms: string[];
     adSnapshotUrl: string;

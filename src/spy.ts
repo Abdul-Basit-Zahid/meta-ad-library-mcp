@@ -13,7 +13,7 @@ export interface MetaAdRecord {
   headline: string;
   bodyText: string;
   ctaText: string;
-  mediaType: 'IMAGE' | 'VIDEO' | 'CAROUSEL';
+  mediaType: 'IMAGE' | 'VIDEO' | 'CAROUSEL' | null;
   mediaUrls: string[];
   platforms: string[];
   adSnapshotUrl: string;
@@ -83,7 +83,7 @@ export function normalizeMetaAd(raw: any, options: { minDaysActive?: number; cou
   const { minDaysActive = 30, countryCode = 'US' } = options;
 
   const id = String(raw.id || raw.adArchiveId || raw.ad_id || '');
-  const pageName = raw.page_name || raw.pageName || raw.advertiser || 'Meta Advertiser';
+  const pageName = raw.page_name || raw.pageName || raw.advertiser || '';
   const pageId = String(raw.page_id || raw.pageId || '');
 
   const rawStart = raw.ad_delivery_start_time || raw.startDate || raw.start_date || '';
@@ -93,9 +93,10 @@ export function normalizeMetaAd(raw: any, options: { minDaysActive?: number; cou
 
   // Media extraction
   const mediaUrls: string[] = [];
-  let mediaType: 'IMAGE' | 'VIDEO' | 'CAROUSEL' = 'IMAGE';
+  let mediaType: 'IMAGE' | 'VIDEO' | 'CAROUSEL' | null = null;
 
-  if (Array.isArray(raw.images)) {
+  if (Array.isArray(raw.images) && raw.images.length > 0) {
+    mediaType = 'IMAGE';
     for (const img of raw.images) {
       if (typeof img === 'string') mediaUrls.push(img);
       else if (img && img.url) mediaUrls.push(img.url);
@@ -122,7 +123,7 @@ export function normalizeMetaAd(raw: any, options: { minDaysActive?: number; cou
 
   const platforms = Array.isArray(raw.publisher_platforms)
     ? raw.publisher_platforms
-    : (raw.platforms || ['facebook', 'instagram']);
+    : (raw.platforms || []);
 
   const bodyText = raw.ad_creative_bodies?.[0] ||
                    raw.adCopy ||
@@ -135,7 +136,7 @@ export function normalizeMetaAd(raw: any, options: { minDaysActive?: number; cou
                    raw.title ||
                    '';
 
-  const cta = raw.cta_text || raw.ctaText || 'Learn More';
+  const cta = raw.cta_text || raw.ctaText || '';
 
   return {
     adArchiveId: id,
@@ -185,7 +186,7 @@ export async function searchMetaAds(searchTerm: string, options: FetchAdsOptions
   // If Meta Graph token is present, execute live query
   if (accessToken) {
     const countryParam = countryCode === 'ALL' ? "['US','GB','CA','AU']" : `['${countryCode}']`;
-    const url = `https://graph.facebook.com/v19.0/ads_archive?access_token=${accessToken}&search_terms=${encodeURIComponent(cleanTerm)}&ad_reached_countries=${encodeURIComponent(countryParam)}&ad_active_status=ACTIVE&limit=${Math.min(maxAds * 2, 100)}&fields=id,page_id,page_name,ad_delivery_start_time,ad_creative_bodies,ad_creative_link_titles,publisher_platforms,videos,images`;
+    const url = `https://graph.facebook.com/v19.0/ads_archive?access_token=${accessToken}&search_terms=${encodeURIComponent(cleanTerm)}&ad_reached_countries=${encodeURIComponent(countryParam)}&ad_active_status=ACTIVE${mediaType !== 'ALL' ? `&media_type=${mediaType}` : ''}&limit=${Math.min(maxAds * 2, 100)}&fields=id,page_id,page_name,ad_delivery_start_time,ad_creative_bodies,ad_creative_link_titles,publisher_platforms`;
 
     try {
       const res = await fetch(url);
@@ -207,7 +208,7 @@ export async function searchMetaAds(searchTerm: string, options: FetchAdsOptions
       
       let filtered = normalized;
       if (mediaType !== 'ALL') {
-        filtered = filtered.filter(ad => ad.mediaType === mediaType);
+        filtered = filtered.map(ad => ({ ...ad, mediaType })); // Meta applied this filter
       }
       if (minDaysActive > 0) {
         filtered = filtered.filter(ad => ad.daysActive >= minDaysActive);
@@ -233,12 +234,11 @@ export async function searchMetaAds(searchTerm: string, options: FetchAdsOptions
     }
   }
 
-  // When no token provided, return structured inspection instructions and direct Ad Library search target
   return {
-    success: true,
+    success: false,
     ads: [],
     totalFound: 0,
     winningAdsFound: 0,
-    notice: `Meta Graph Developer Access Token not detected. You can pass 'accessToken' in the arguments, or set META_ACCESS_TOKEN in your environment. Target Search URL: ${directAdLibraryUrl}`,
+    error: `No Meta access token. Set META_ACCESS_TOKEN. You can still look by hand: ${directAdLibraryUrl}`,
   };
 }

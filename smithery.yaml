@@ -7,23 +7,12 @@ configSchema:
   properties:
     metaAccessToken:
       type: string
-      title: Meta Graph Access Token
-      description: Optional Meta Graph User or System Access Token to query live ad archives via Graph API.
-    proLicenseKey:
-      type: string
-      title: Pro License Key
-      description: "Optional Paddle Pro license key for unlimited queries. Upgrade at: https://abzmnabi.com/checkout?price=pri_01m8n28whmppdsdy0j19gpcqqt"
+      title: Meta access token
+      description: "Your own Meta Ad Library API token."
 
 commandFunction: |-
   (config) => ({
-    command: 'npx',
-    args: ['-y', 'meta-ad-library-mcp'],
-    env: {
-      META_ACCESS_TOKEN: config.metaAccessToken || '',
-      MCP_PRO_KEY: config.proLicenseKey || ''
-    }
+    command: 'node',
+    args: ['dist/index.js'],
+    env: { META_ACCESS_TOKEN: config.metaAccessToken || '' }
   })
-
-exampleConfig:
-  metaAccessToken: "EAAB..."
-  proLicenseKey: "mcp_pro_sample"
